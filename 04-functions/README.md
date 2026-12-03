@@ -21,5 +21,49 @@ Arguments, scope, closures and functional features.
 3. What is `functools.partial` and `functools.lru_cache`?
 4. Are functions first-class objects? What can you do with that?
 
+## Programming Questions
+
+### 1. Memoized Fibonacci
+**Question**
+Implement `fib(n)` that returns the n-th Fibonacci number, where `fib(0) = 0` and `fib(1) = 1`.
+
+Use memoization so that `fib(50)` returns instantly instead of taking exponential time.
+
+**Example**
+- Input: `fib(50)`
+- Output: `12586269025`
+
+### 2. Variadic Sum
+**Question**
+Implement `sum_all(*args)` that accepts any number of numeric arguments and returns their sum.
+
+Calling it with no arguments returns `0`.
+
+**Example**
+- Input: `sum_all(1, 2, 3, 4)`
+- Output: `10`
+
+### 3. Counter Using Closure
+**Question**
+Implement `make_counter()` that returns a function.
+
+Each call to the returned function increments a private count, starting at 0, and returns the new value.
+
+Two counters created separately must not share state.
+
+**Example**
+- Input: `c = make_counter(); c(); c(); c()`
+- Output: `1`, `2`, `3`
+
+### 4. Function Composition
+**Question**
+Implement `compose(f, g)` that returns a new function equal to `f(g(x))`.
+
+The right-hand function `g` is applied first.
+
+**Example**
+- Input: `compose(lambda x: x + 1, lambda x: x * 2)(5)`
+- Output: `11`
+
 ## Practice tasks
 - Memoized Fibonacci, function composition, a counter using closures, a variadic `sum_all`.

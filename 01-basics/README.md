@@ -24,5 +24,51 @@ Core syntax, types, operators and control flow.
 2. Explain how `match` / `case` structural pattern matching works.
 3. How does Python handle arbitrarily large integers internally?
 
+## Programming Questions
+
+### 1. FizzBuzz
+**Question**
+Given an integer `n`, print the numbers from 1 to `n`, separated by spaces.
+
+For multiples of 3 print `Fizz` instead of the number.
+
+For multiples of 5 print `Buzz` instead of the number.
+
+For multiples of both 3 and 5 print `FizzBuzz`.
+
+**Example**
+- Input: `n = 15`
+- Output: `1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz`
+
+### 2. Leap Year Check
+**Question**
+Given a year as an integer, return `True` if it is a leap year, otherwise `False`.
+
+A year is a leap year if it is divisible by 4, except years divisible by 100, which are leap years only if they are also divisible by 400.
+
+**Example**
+- Input: `year = 2024`, `1900`, `2000`
+- Output: `True`, `False`, `True`
+
+### 3. Sum of Digits
+**Question**
+Given a non-negative integer `n`, return the sum of its decimal digits.
+
+Solve it without converting the number to a string.
+
+**Example**
+- Input: `n = 12345`
+- Output: `15`
+
+### 4. Swap Without Temp Variable
+**Question**
+Given two variables `a` and `b`, swap their values without using a third variable.
+
+Print the values after the swap.
+
+**Example**
+- Input: `a = 3, b = 7`
+- Output: `a = 7, b = 3`
+
 ## Practice tasks
 - FizzBuzz, swap two variables without a temp, check for leap year, count digits of an integer.

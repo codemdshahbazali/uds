@@ -20,5 +20,49 @@
 4. How can you implement a timing decorator, a retry decorator and a cache decorator?
 5. What is the relationship between generators and coroutines?
 
+## Programming Questions
+
+### 1. Infinite Fibonacci Generator
+**Question**
+Write a generator function `fib_gen()` that yields the Fibonacci sequence forever, starting with 0 and 1.
+
+It must produce values lazily and must not build a list.
+
+**Example**
+- Input: take the first 8 values from `fib_gen()`
+- Output: `[0, 1, 1, 2, 3, 5, 8, 13]`
+
+### 2. Chunk an Iterable
+**Question**
+Write a generator `chunks(items, size)` that yields consecutive lists of up to `size` elements.
+
+The last chunk may be shorter.
+
+**Example**
+- Input: `list(chunks([1, 2, 3, 4, 5], 2))`
+- Output: `[[1, 2], [3, 4], [5]]`
+
+### 3. Timer Decorator
+**Question**
+Write a `@timer` decorator that measures how long the wrapped function takes and prints it.
+
+The wrapper must pass through arguments and the return value, and keep the original `__name__` using `functools.wraps`.
+
+**Example**
+- Input: `@timer` applied to `slow()`, which sleeps 1 second, then call `slow()`
+- Output: prints `slow took 1.00s`
+
+### 4. Retry Decorator
+**Question**
+Write a decorator `@retry(times)` that calls the function again if it raises an exception, up to `times` attempts in total.
+
+Return the first successful result.
+
+If every attempt fails, re-raise the last exception.
+
+**Example**
+- Input: `@retry(times=3)` on a function that fails twice and succeeds on the third call
+- Output: returns the successful result on the 3rd call
+
 ## Practice tasks
 - Infinite Fibonacci generator, chunking an iterable, a `@timer` decorator, a `@retry(times=3)` decorator.

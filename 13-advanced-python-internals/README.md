@@ -16,5 +16,45 @@
 7. How does `__init_subclass__` differ from metaclasses?
 8. What are `typing` runtime vs static behaviors, and how do type hints affect execution?
 
+## Programming Questions
+
+### 1. Validated Attribute Descriptor
+**Question**
+Implement a descriptor class `Positive` that only allows values greater than zero.
+
+Use it as a class attribute so that assigning an invalid value raises `ValueError`.
+
+**Example**
+- Input: `class P: age = Positive()`, then `p = P(); p.age = -1` and `p.age = 5`
+- Output: the first assignment raises `ValueError`; the second succeeds
+
+### 2. Registry Metaclass
+**Question**
+Write a metaclass `Registry` that records every class created with it in a dictionary, keyed by class name.
+
+**Example**
+- Input: define classes `A` and `B` with `metaclass=Registry`
+- Output: `Registry.classes == {'A': A, 'B': B}`
+
+### 3. `__slots__` Restriction
+**Question**
+Define a class that declares `__slots__ = ('x',)`.
+
+Show that assigning an attribute not listed in `__slots__` fails.
+
+**Example**
+- Input: `s = S(); s.x = 1; s.y = 2`
+- Output: `s.x = 1` works; `s.y = 2` raises `AttributeError`
+
+### 4. Reference Counting
+**Question**
+Create a list, bind a second name to the same object, and check its reference count with `sys.getrefcount`.
+
+Explain why the result is higher than the number of variables.
+
+**Example**
+- Input: `a = []; b = a; sys.getrefcount(a)`
+- Output: `3` (name `a`, name `b`, and the temporary argument of the call)
+
 ## Practice tasks
 - Write a descriptor for validated attributes, a registry metaclass, inspect `sys.getrefcount` and `gc` behavior.

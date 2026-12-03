@@ -21,5 +21,47 @@ String manipulation, formatting and regular expressions.
 2. Explain greedy vs non-greedy regex matching.
 3. How would you find the longest substring without repeating characters?
 
+## Programming Questions
+
+### 1. Valid Palindrome
+**Question**
+Given a string `s`, return `True` if it reads the same forwards and backwards, otherwise `False`.
+
+Consider only alphanumeric characters and ignore letter case.
+
+**Example**
+- Input: `s = "A man, a plan, a canal: Panama"`
+- Output: `True`
+
+### 2. Check Anagrams
+**Question**
+Given two strings `s` and `t`, return `True` if `t` is an anagram of `s`.
+
+An anagram uses exactly the same characters with the same counts, in any order.
+
+**Example**
+- Input: `s = "listen", t = "silent"`
+- Output: `True`
+
+### 3. String Compression
+**Question**
+Given a string `s`, compress consecutive repeated characters into the character followed by its run length.
+
+A character that appears once is still followed by `1`.
+
+**Example**
+- Input: `s = "aaabbc"`
+- Output: `"a3b2c1"`
+
+### 4. Character Frequency
+**Question**
+Given a string `s`, return a dictionary that maps each character to the number of times it appears.
+
+The keys should follow the order of first appearance.
+
+**Example**
+- Input: `s = "hello"`
+- Output: `{'h': 1, 'e': 1, 'l': 2, 'o': 1}`
+
 ## Practice tasks
 - Count character frequency, check anagrams, validate an email with regex, compress a string (`aaabb` -> `a3b2`).

@@ -19,5 +19,47 @@
 4. How do you share data between processes safely?
 5. What changes with free-threaded (no-GIL) Python builds?
 
+## Programming Questions
+
+### 1. Concurrent Sleeps With asyncio
+**Question**
+Write three coroutines that each `await asyncio.sleep(1)` and then return a value.
+
+Run them concurrently using `asyncio.gather` and measure the total runtime.
+
+**Example**
+- Input: `await asyncio.gather(task(1), task(2), task(3))`
+- Output: results `[1, 2, 3]` in about 1 second total, not 3
+
+### 2. Thread-Safe Counter
+**Question**
+Start 10 threads that each increment a shared counter 1000 times.
+
+Protect the counter with a `threading.Lock` so no updates are lost.
+
+**Example**
+- Input: 10 threads x 1000 increments
+- Output: `10000`
+
+### 3. Producer/Consumer
+**Question**
+A producer thread puts the numbers 1 to 5 on a `queue.Queue`, then signals completion.
+
+A consumer thread reads from the queue and prints each number until it sees the signal.
+
+**Example**
+- Input: producer sends `1..5`
+- Output: `1 2 3 4 5` printed in order
+
+### 4. Parallel CPU Task
+**Question**
+Use a `ProcessPoolExecutor` to apply a `square` function to every number in a range in parallel.
+
+The results must come back in the same order as the inputs.
+
+**Example**
+- Input: `list(pool.map(square, range(5)))`
+- Output: `[0, 1, 4, 9, 16]`
+
 ## Practice tasks
 - Concurrent URL fetcher with `asyncio`, producer/consumer with `queue.Queue`, parallel CPU task with a process pool.
