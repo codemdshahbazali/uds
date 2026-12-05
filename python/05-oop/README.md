@@ -1,5 +1,7 @@
 # 05 - Object-Oriented Programming
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 Classes, inheritance, dunder methods and dataclasses.
 
 ## Easy

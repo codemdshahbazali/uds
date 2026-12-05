@@ -1,5 +1,7 @@
 # 11 - Testing and Debugging
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 ## Easy
 1. Why write unit tests?
 2. What is the difference between `unittest` and `pytest`?

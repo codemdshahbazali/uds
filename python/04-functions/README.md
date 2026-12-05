@@ -1,5 +1,7 @@
 # 04 - Functions
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 Arguments, scope, closures and functional features.
 
 ## Easy

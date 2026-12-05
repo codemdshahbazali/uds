@@ -1,5 +1,7 @@
 # 13 - Advanced Python Internals
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 ## Medium
 1. How does Python manage memory (reference counting, private heap)?
 2. What is garbage collection and what are generations?

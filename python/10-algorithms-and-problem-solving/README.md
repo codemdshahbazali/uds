@@ -1,5 +1,7 @@
 # 10 - Algorithms and Problem Solving
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 ## Easy
 1. Two Sum: find indices of two numbers that add to a target.
 2. Check whether a string is a valid palindrome.

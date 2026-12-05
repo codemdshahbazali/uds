@@ -1,5 +1,7 @@
 # 02 - Data Structures
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 Lists, tuples, dicts, sets and the `collections` module.
 
 ## Easy

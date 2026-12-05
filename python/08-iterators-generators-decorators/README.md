@@ -1,5 +1,7 @@
 # 08 - Iterators, Generators and Decorators
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 ## Easy
 1. What is the difference between an iterable and an iterator?
 2. What does the `yield` keyword do?

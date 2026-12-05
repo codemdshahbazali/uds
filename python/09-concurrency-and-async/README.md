@@ -1,5 +1,7 @@
 # 09 - Concurrency and Async
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 ## Easy
 1. What is the difference between concurrency and parallelism?
 2. What is the GIL?

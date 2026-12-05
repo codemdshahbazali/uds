@@ -1,5 +1,7 @@
 # 06 - Error Handling and Files
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 Exceptions, context managers and file I/O.
 
 ## Easy

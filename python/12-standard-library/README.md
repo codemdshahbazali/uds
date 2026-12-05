@@ -1,5 +1,7 @@
 # 12 - Standard Library
 
+> **Tutorial:** [tutorial.md](tutorial.md) - a complete, beginner-to-production guide to this section with runnable examples, solutions to every programming problem and answers to every question below.
+
 ## Easy
 1. How do you work with dates and times using `datetime`?
 2. What do `os` and `sys` provide?
