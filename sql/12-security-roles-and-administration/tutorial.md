@@ -707,18 +707,18 @@ psql -U postgres -d practice_copy -c "SELECT count(*) AS customers FROM customer
 
 Useful switches: `--data-only`, `--schema-only`, `--table=name` (repeatable), `--exclude-table=name`, `--inserts` (portable `INSERT` statements instead of `COPY`), `--clean --if-exists` (drop objects before recreating), `-j N` (parallel restore of custom/directory dumps), `-Fp|-Fc|-Fd|-Ft`. Roles and tablespaces live outside any one database; dump them with `pg_dumpall --globals-only`.
 
-The README's problem 4 uses `--inserts` for a single table (the `grep` keeps only the data rows; without it the dump also prints comments and `SET` lines):
+The README's problem 4 uses `--column-inserts` for a single table (the `grep` keeps only the data rows; without it the dump also prints comments and `SET` lines):
 
 ```bash
-pg_dump -U postgres -d practice --table=customers --data-only --inserts | grep '^INSERT'
+pg_dump -U postgres -d practice --table=customers --data-only --column-inserts | grep '^INSERT'
 ```
 
 ```output
-INSERT INTO public.customers VALUES (1, 'Ann', 'New York', 'ann@example.com', '2024-01-05');
-INSERT INTO public.customers VALUES (2, 'Ben', 'Chicago', 'ben@example.com', '2024-01-20');
-INSERT INTO public.customers VALUES (3, 'Cara', 'New York', NULL, '2024-02-10');
-INSERT INTO public.customers VALUES (4, 'Dan', 'Boston', 'dan@example.com', '2024-03-01');
-INSERT INTO public.customers VALUES (5, 'Eli', 'Chicago', 'eli@example.com', '2024-03-15');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (1, 'Ann', 'New York', 'ann@example.com', '2024-01-05');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (2, 'Ben', 'Chicago', 'ben@example.com', '2024-01-20');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (3, 'Cara', 'New York', NULL, '2024-02-10');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (4, 'Dan', 'Boston', 'dan@example.com', '2024-03-01');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (5, 'Eli', 'Chicago', 'eli@example.com', '2024-03-15');
 ```
 
 > [!WARNING]
@@ -1112,30 +1112,24 @@ RESET
 ### 4. Export Only the Customers Table Data as INSERT Statements
 
 **Hints.**
-- `--table=customers` selects the table, `--data-only` skips `CREATE TABLE`, `--inserts` writes `INSERT` statements instead of `COPY`.
-- `--inserts` writes `INSERT INTO public.customers VALUES (...)` **without** a column list. If you want the column list in every statement (as the README's sample line shows), use `--column-inserts` instead (or in addition); both produce one row per statement.
+- `--table=customers` selects the table, `--data-only` skips `CREATE TABLE`, `--column-inserts` writes `INSERT` statements (with a column list) instead of `COPY`.
+- Plain `--inserts` writes `INSERT INTO public.customers VALUES (...)` **without** a column list, which is shorter but breaks if the column order ever changes. Use `--column-inserts` to get the form shown in the README.
 
-**Edge cases.** The README's sample line includes `(customer_id, name, city, email, signup_date)`; that form needs `--column-inserts`. The dump also contains `SET` lines and comments; pipe through `grep '^INSERT'` to see only the rows. `--inserts` is slower to restore than `COPY` but portable to other databases. Add `--rows-per-insert=1000` to batch rows.
+**Edge cases.** The README's sample line includes `(customer_id, name, city, email, signup_date)`; that form needs `--column-inserts` (plain `--inserts` omits the column list). The dump also contains `SET` lines and comments; pipe through `grep '^INSERT'` to see only the rows. Both insert forms are slower to restore than `COPY` but portable to other databases. Add `--rows-per-insert=1000` to batch rows.
 
 <details>
 <summary>Reference solution</summary>
 
 ```bash
-pg_dump -U postgres -d practice --table=customers --data-only --inserts | grep '^INSERT'
+pg_dump -U postgres -d practice --table=customers --data-only --column-inserts | grep '^INSERT'
 ```
-
-```output
-INSERT INTO public.customers VALUES (1, 'Ann', 'New York', 'ann@example.com', '2024-01-05');
-INSERT INTO public.customers VALUES (2, 'Ben', 'Chicago', 'ben@example.com', '2024-01-20');
-INSERT INTO public.customers VALUES (3, 'Cara', 'New York', NULL, '2024-02-10');
-INSERT INTO public.customers VALUES (4, 'Dan', 'Boston', 'dan@example.com', '2024-03-01');
-INSERT INTO public.customers VALUES (5, 'Eli', 'Chicago', 'eli@example.com', '2024-03-15');
-```
-
-With `--column-inserts` instead of `--inserts` the first line becomes:
 
 ```output
 INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (1, 'Ann', 'New York', 'ann@example.com', '2024-01-05');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (2, 'Ben', 'Chicago', 'ben@example.com', '2024-01-20');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (3, 'Cara', 'New York', NULL, '2024-02-10');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (4, 'Dan', 'Boston', 'dan@example.com', '2024-03-01');
+INSERT INTO public.customers (customer_id, name, city, email, signup_date) VALUES (5, 'Eli', 'Chicago', 'eli@example.com', '2024-03-15');
 ```
 
 </details>

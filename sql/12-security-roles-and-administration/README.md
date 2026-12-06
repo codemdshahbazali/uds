@@ -93,7 +93,7 @@ Write the `pg_dump` command for database `practice` that outputs only the data o
 
 **Expected output**
 
-Command: `pg_dump -U postgres -d practice --table=customers --data-only --inserts`
+Command: `pg_dump -U postgres -d practice --table=customers --data-only --column-inserts`
 
 The output contains five lines like:
 ```

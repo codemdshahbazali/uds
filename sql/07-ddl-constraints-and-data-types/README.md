@@ -48,7 +48,7 @@ INSERT INTO projects VALUES (2, 'Zeus', -10);
 | statement | result |
 |-----------|--------|
 | first insert | `INSERT 0 1` |
-| second insert | `ERROR: new row for relation "projects" violates check constraint "projects_budget_check"` |
+| second insert | `ERROR: new row for relation "projects" violates check constraint "projects_budget_check"` followed by `DETAIL: Failing row contains (2, Zeus, -10).` |
 
 ### 2. Verify That ON DELETE CASCADE Removes Child Rows
 **Difficulty:** Medium
@@ -117,7 +117,7 @@ Finally try `INSERT INTO tickets (id, title) VALUES (99, 'manual')`.
 | 2 | b |
 | 3 | c |
 
-The manual insert fails with `ERROR: cannot insert a non-DEFAULT value into column "id"`.
+The manual insert fails with `ERROR: cannot insert a non-DEFAULT value into column "id"`, followed by `DETAIL: Column "id" is an identity column defined as GENERATED ALWAYS.` and `HINT: Use OVERRIDING SYSTEM VALUE to override.`
 
 ## Practice tasks
 - Add a `CHECK` constraint so `payments.amount` must be positive.

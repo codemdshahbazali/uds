@@ -79,7 +79,7 @@ Order by `indexname`.
 
 **Tables used:** `orders`, `pg_indexes`
 
-**Input:** the primary key index already exists (`orders_pkey`).
+**Input:** the primary key index already exists (`orders_pkey`). If you created `idx_orders_shipped` in the previous problem, drop it first (`DROP INDEX idx_orders_shipped;`); otherwise it is listed too.
 
 **Expected output**
 | indexname |
