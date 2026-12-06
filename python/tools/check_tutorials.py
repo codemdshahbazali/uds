@@ -68,7 +68,8 @@ REPO_DIR = PY_DIR.parent
 CALLOUTS = {"NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"}
 MARKERS = {"skip", "py", "posix-only", "windows-only", "network", "requires",
            "no-compare", "exit", "timeout", "file", "run"}
-MODULE_COMMANDS = {"pytest", "pip", "coverage", "mypy", "ruff", "black", "build", "twine"}
+MODULE_COMMANDS = {"pytest", "pip", "coverage",
+                   "mypy", "ruff", "black", "build", "twine"}
 REQUIRED_H2 = ["setup", "production", "ai engineer", "capstone",
                "programming problems", "interview q&a", "cheat sheet"]
 DROP_ENV = {"PYTHONHASHSEED", "PYTHONPATH", "PYTHONSTARTUP", "PYTHONWARNINGS", "PYTHONDEVMODE",
@@ -79,13 +80,16 @@ DOCTEST_RUNNER = (
     "optionflags=doctest.ELLIPSIS); sys.exit(1 if r.failed else 0)"
 )
 
-FENCE_RE = re.compile(r"^(?P<indent> {0,8})(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
+FENCE_RE = re.compile(
+    r"^(?P<indent> {0,8})(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$")
-MARKER_RE = re.compile(r"^\s*<!--\s*([A-Za-z][A-Za-z-]*)\s*(?::\s*(.*?))?\s*-->\s*$")
+MARKER_RE = re.compile(
+    r"^\s*<!--\s*([A-Za-z][A-Za-z-]*)\s*(?::\s*(.*?))?\s*-->\s*$")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
-EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2705\u274C\u274E\u26A0\u2757\u2753\u2728\u2B50\u2B55\uFE0F]")
+EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\u2705\u274C\u274E\u26A0\u2757\u2753\u2728\u2B50\u2B55\uFE0F]")
 PLACEHOLDER_RE = re.compile(r"\b(?:TODO|FIXME|TBD)\b|(?i:lorem ipsum)")
 LANG_ALIASES = {"py": "python", "python3": "python", "console": "text", "ps1": "powershell",
                 "pwsh": "powershell", "sh": "bash", "zsh": "bash", "shell": "bash"}
@@ -160,14 +164,16 @@ def parse_preds(value):
         if not m:
             raise ValueError(f"bad py: token {tok!r}")
         op, major, minor, plus = m.groups()
-        preds.append((">=" if plus else (op or "=="), (int(major), int(minor))))
+        preds.append((">=" if plus else (op or "=="),
+                     (int(major), int(minor))))
     return preds, ft
 
 
 def preds_ok(interp, preds):
     v = interp.version[:2]
     for op, ver in preds:
-        ok = {"==": v == ver, ">=": v >= ver, ">": v > ver, "<": v < ver, "<=": v <= ver}[op]
+        ok = {"==": v == ver, ">=": v >= ver, ">": v >
+              ver, "<": v < ver, "<=": v <= ver}[op]
         if not ok:
             return False
     return True
@@ -195,16 +201,20 @@ def parse(path):
         line, n = lines[i], i + 1
         fm = FENCE_RE.match(line)
         if fm and not (fm.group("fence")[0] == "`" and "`" in fm.group("info")):
-            indent, fence, info = len(fm.group("indent")), fm.group("fence"), fm.group("info")
-            close = re.compile(r"^ {0,8}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*$")
+            indent, fence, info = len(fm.group("indent")), fm.group(
+                "fence"), fm.group("info")
+            close = re.compile(
+                r"^ {0,8}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*$")
             j = i + 1
             while j < len(lines) and not close.match(lines[j]):
                 j += 1
             if j >= len(lines):
                 doc.errors.append((n, "unclosed code fence"))
                 break
-            body = [re.sub(r"^ {0,%d}" % indent, "", ln) for ln in lines[i + 1:j]]
-            f = Fence(n, j + 1, norm_lang(info), "\n".join(body), pending, scope, heading)
+            body = [re.sub(r"^ {0,%d}" % indent, "", ln)
+                    for ln in lines[i + 1:j]]
+            f = Fence(n, j + 1, norm_lang(info),
+                      "\n".join(body), pending, scope, heading)
             pending = []
             doc.fences.append(f)
             if f.lang == "python" and not f.has("file"):
@@ -215,7 +225,8 @@ def parse(path):
                 elif last_exec is not None:
                     last_exec.outputs.append(f)
                 else:
-                    doc.errors.append((n, "output block without a preceding python block or run: marker"))
+                    doc.errors.append(
+                        (n, "output block without a preceding python block or run: marker"))
             else:
                 last_exec = None
             i = j + 1
@@ -234,7 +245,8 @@ def parse(path):
             slug = slugify(text)
             seen = slug_counts.get(slug, 0)
             slug_counts[slug] = seen + 1
-            doc.headings.append(Heading(level, text, n, slug if seen == 0 else f"{slug}-{seen}"))
+            doc.headings.append(
+                Heading(level, text, n, slug if seen == 0 else f"{slug}-{seen}"))
             if level in (2, 3):
                 scope += 1
                 heading = text
@@ -244,7 +256,8 @@ def parse(path):
             pending = []
         i += 1
     for m in pending:
-        doc.warnings.append((m.line, f"marker <!-- {m.name} --> is not followed by a code fence"))
+        doc.warnings.append(
+            (m.line, f"marker <!-- {m.name} --> is not followed by a code fence"))
     return doc
 
 
@@ -280,7 +293,8 @@ def validate_fences(doc, check_syntax):
         if f.lang == "pycon" and not re.search(r"^\s*>>> ", f.code, re.M):
             err("pycon block without >>> prompts")
         if f.lang == "python" and f.code.count("\n") >= 150:
-            doc.warnings.append((f.start, "python block longer than 150 lines"))
+            doc.warnings.append(
+                (f.start, "python block longer than 150 lines"))
         if len([o for o in f.outputs if not o.has("py")]) > 1:
             err("more than one unconditional output block for the same python block")
         if check_syntax and f.lang == "python" and not f.has("file") and not f.has("py") and not f.has("skip"):
@@ -306,7 +320,8 @@ def parse_readme(path):
         h = re.match(r"^##\s+(.*?)\s*$", line)
         if h:
             title = h.group(1)
-            section = title if title in ("Easy", "Medium", "Hard") else ("prog" if title.startswith("Programming") else None)
+            section = title if title in ("Easy", "Medium", "Hard") else (
+                "prog" if title.startswith("Programming") else None)
             continue
         if section in ("Easy", "Medium", "Hard"):
             m = re.match(r"^(\d+)\.\s+(.*\S)\s*$", line)
@@ -320,7 +335,8 @@ def parse_readme(path):
 
 
 def chapter_range(doc, h2):
-    nxt = next((h.line for h in doc.headings if h.level <= 2 and h.line > h2.line), len(doc.lines) + 1)
+    nxt = next((h.line for h in doc.headings if h.level <=
+               2 and h.line > h2.line), len(doc.lines) + 1)
     return h2.line, nxt
 
 
@@ -330,7 +346,8 @@ def lint_doc(doc, fragment, readme):
     for n, line in doc.prose:
         m = re.match(r"^\s*>\s*\[!([A-Za-z]+)\]", line)
         if m and m.group(1) not in CALLOUTS:
-            err((n, f"unknown callout [!{m.group(1)}]; allowed: {', '.join(sorted(CALLOUTS))}"))
+            err((
+                n, f"unknown callout [!{m.group(1)}]; allowed: {', '.join(sorted(CALLOUTS))}"))
         if MARKER_RE.match(line):
             continue
         bare = strip_code(line)
@@ -353,7 +370,8 @@ def lint_doc(doc, fragment, readme):
         err((1, f"expected exactly one H1, found {len(h1s)}"))
     pos = 0
     for key in REQUIRED_H2:
-        idx = next((k for k in range(pos, len(h2s)) if key in h2s[k].text.lower()), None)
+        idx = next((k for k in range(pos, len(h2s))
+                   if key in h2s[k].text.lower()), None)
         if idx is None:
             err((1, f"missing or misordered H2 chapter containing '{key}'"))
         else:
@@ -364,10 +382,12 @@ def lint_doc(doc, fragment, readme):
         err((1, "missing 'Table of contents' H2"))
     else:
         a, b = chapter_range(doc, toc)
-        anchors = set(re.findall(r"\]\(#([^)\s]+)\)", "\n".join(doc.lines[a:b - 1])))
+        anchors = set(re.findall(
+            r"\]\(#([^)\s]+)\)", "\n".join(doc.lines[a:b - 1])))
         for h in h2s:
             if h is not toc and h.slug not in anchors:
-                err((toc.line, f"TOC does not link to chapter '{h.text}' (#{h.slug})"))
+                err((
+                    toc.line, f"TOC does not link to chapter '{h.text}' (#{h.slug})"))
     cache = {}
     for n, line in doc.prose:
         for _, href in LINK_RE.findall(strip_code(line)):
@@ -403,9 +423,11 @@ def lint_concepts(doc):
         if h.level <= 2:
             in_concepts = h.level == 2 and bool(level_tag.search(h.text))
         elif h.level == 3 and in_concepts:
-            end = next((x.line for x in doc.headings[k + 1:] if x.level <= 3), len(doc.lines) + 1)
+            end = next(
+                (x.line for x in doc.headings[k + 1:] if x.level <= 3), len(doc.lines) + 1)
             if not any(f.lang in ("python", "pycon") and h.line < f.start < end for f in doc.fences):
-                doc.warnings.append((h.line, f"concept section without a runnable example: {h.text}"))
+                doc.warnings.append(
+                    (h.line, f"concept section without a runnable example: {h.text}"))
 
 
 def lint_coverage(doc, h2s, readme):
@@ -420,7 +442,8 @@ def lint_coverage(doc, h2s, readme):
             if norm_text(q) in body:
                 found += 1
             else:
-                doc.errors.append((qa.line, f"Q&A is missing {level} #{num}: {q}"))
+                doc.errors.append(
+                    (qa.line, f"Q&A is missing {level} #{num}: {q}"))
         stats["interview"] = (found, len(interview))
     pr = next((h for h in h2s if "programming problems" in h.text.lower()), None)
     if pr and problems:
@@ -428,14 +451,19 @@ def lint_coverage(doc, h2s, readme):
         h3s = [h for h in doc.headings if h.level == 3 and a < h.line < b]
         found = 0
         for num, title in problems:
-            h = next((x for x in h3s if norm_text(title).lower() in norm_text(x.text).lower()), None)
+            h = next((x for x in h3s if norm_text(title).lower()
+                     in norm_text(x.text).lower()), None)
             if h is None:
-                doc.errors.append((pr.line, f"no H3 for programming problem {num}: {title}"))
+                doc.errors.append(
+                    (pr.line, f"no H3 for programming problem {num}: {title}"))
                 continue
-            end = next((x.line for x in doc.headings if x.level <= 3 and x.line > h.line), b)
-            det = next((n for n, ln in doc.prose if h.line < n < end and "<details" in ln), None)
+            end = next((x.line for x in doc.headings if x.level <=
+                       3 and x.line > h.line), b)
+            det = next((n for n, ln in doc.prose if h.line <
+                       n < end and "<details" in ln), None)
             if det is None or not any(f.lang == "python" and det < f.start < end for f in doc.fences):
-                doc.errors.append((h.line, f"problem {num} needs a <details> block with a python solution"))
+                doc.errors.append(
+                    (h.line, f"problem {num} needs a <details> block with a python solution"))
             else:
                 found += 1
         stats["problems"] = (found, len(problems))
@@ -451,7 +479,8 @@ def seeds_by_scope(doc):
                 preds, _ = f.py()
             except ValueError:
                 preds = []
-            seeds.setdefault(f.scope, []).append((f.start, m.value, f.code, preds))
+            seeds.setdefault(f.scope, []).append(
+                (f.start, m.value, f.code, preds))
     return seeds
 
 
@@ -469,7 +498,8 @@ def output_matches(expected, actual):
         if e.strip() == "...":
             pats.append(None)
         else:
-            pats.append(re.compile(".*".join(re.escape(p) for p in e.split("...")), re.S))
+            pats.append(re.compile(".*".join(re.escape(p)
+                        for p in e.split("...")), re.S))
     rows, cols = len(pats), len(actual)
     dp = [[False] * (cols + 1) for _ in range(rows + 1)]
     dp[rows][cols] = True
@@ -478,7 +508,8 @@ def output_matches(expected, actual):
             if pats[i] is None:
                 dp[i][j] = dp[i + 1][j] or (j < cols and dp[i][j + 1])
             else:
-                dp[i][j] = j < cols and pats[i].fullmatch(actual[j]) is not None and dp[i + 1][j + 1]
+                dp[i][j] = j < cols and pats[i].fullmatch(
+                    actual[j]) is not None and dp[i + 1][j + 1]
     return dp[0][0]
 
 
@@ -522,9 +553,11 @@ class VenvCache:
         self.root = root
 
     def python_for(self, interp, pkgs):
-        key = hashlib.sha1(f"{interp.exe}|{interp.label}|{' '.join(sorted(pkgs))}".encode()).hexdigest()[:12]
+        key = hashlib.sha1(
+            f"{interp.exe}|{interp.label}|{' '.join(sorted(pkgs))}".encode()).hexdigest()[:12]
         venv, lock = self.root / key, self.root / f"{key}.lock"
-        exe = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        exe = venv / ("Scripts/python.exe" if os.name ==
+                      "nt" else "bin/python")
         deadline = time.time() + 900
         while True:
             if (venv / ".ok").exists():
@@ -545,7 +578,8 @@ class VenvCache:
                         [str(exe), "-m", "pip", "install", "-q", "--disable-pip-version-check", *sorted(pkgs)]):
                 code, out = run_cmd(cmd, str(self.root), env, 600)
                 if code != 0:
-                    raise RuntimeError("venv setup failed: " + " ".join(out[-5:]))
+                    raise RuntimeError(
+                        "venv setup failed: " + " ".join(out[-5:]))
             (venv / ".ok").write_text("ok")
             return str(exe)
         finally:
@@ -554,9 +588,11 @@ class VenvCache:
 
 def probe(exe):
     if re.fullmatch(r"\d+\.\d+t?", exe):
-        code, out = run_cmd(["uv", "python", "find", exe], None, child_env(False), 60)
+        code, out = run_cmd(["uv", "python", "find", exe],
+                            None, child_env(False), 60)
         if code != 0 or not out:
-            raise SystemExit(f"uv could not find Python {exe}: {' '.join(out)}")
+            raise SystemExit(
+                f"uv could not find Python {exe}: {' '.join(out)}")
         exe = out[0].strip()
     code, out = run_cmd([exe, "-c", "import sys,sysconfig;print(*sys.version_info[:3]);"
                          "print(int(bool(sysconfig.get_config_var('Py_GIL_DISABLED'))))"],
@@ -606,7 +642,8 @@ def command_for(cmdline, exe):
 def execute(doc, f, interp, args, seeds, tmp_root, venvs):
     is_run = f.lang == "output"
     try:
-        timeout = int(f.marker("timeout").value) if f.has("timeout") else args.timeout
+        timeout = int(f.marker("timeout").value) if f.has(
+            "timeout") else args.timeout
         exe = interp.exe
         if f.has("requires"):
             exe = venvs.python_for(interp, f.marker("requires").value.split())
@@ -621,28 +658,34 @@ def execute(doc, f, interp, args, seeds, tmp_root, venvs):
         if is_run:
             cmd = command_for(f.marker("run").value, exe)
         elif f.lang == "pycon":
-            (workdir / "block.txt").write_text(f.code + "\n", encoding="utf-8", newline="\n")
+            (workdir / "block.txt").write_text(f.code +
+                                               "\n", encoding="utf-8", newline="\n")
             cmd = [exe, "-c", DOCTEST_RUNNER, "block.txt"]
         else:
-            (workdir / "snippet.py").write_text(f.code + "\n", encoding="utf-8", newline="\n")
+            (workdir / "snippet.py").write_text(f.code +
+                                                "\n", encoding="utf-8", newline="\n")
             cmd = [exe, "-u", "snippet.py"]
         code, out = run_cmd(cmd, str(workdir), env, timeout)
     except Exception as exc:
         return {"status": "fail", "msg": f"could not run: {exc}", "out": [], "fence": f, "interp": interp}
-    res = {"status": "pass", "msg": "", "out": out, "fence": f, "interp": interp}
+    res = {"status": "pass", "msg": "",
+           "out": out, "fence": f, "interp": interp}
     want = int(f.marker("exit").value) if f.has("exit") else 0
     if code is None:
         res.update(status="fail", msg=f"timed out after {timeout}s")
     elif code != want:
         res.update(status="fail", msg=f"exit code {code}, expected {want}")
     elif not f.has("no-compare") and f.lang != "pycon":
-        target = f if is_run else (pick_output(f.outputs, interp) if f.outputs else None)
+        target = f if is_run else (pick_output(
+            f.outputs, interp) if f.outputs else None)
         if target is None and f.outputs:
-            res.update(status="fail", msg="no output block applies to this interpreter")
+            res.update(status="fail",
+                       msg="no output block applies to this interpreter")
         elif target is not None:
             expected = clean_output(target.code)
             if not output_matches(expected, out):
-                shown = "\n".join(difflib.unified_diff(expected, out, "expected", "actual", lineterm=""))
+                shown = "\n".join(difflib.unified_diff(
+                    expected, out, "expected", "actual", lineterm=""))
                 res.update(status="fail", msg="output differs:\n" + shown)
     if res["status"] == "fail" and not res["msg"].startswith("output differs"):
         res["msg"] += "\n" + "\n".join(out[-25:])
@@ -659,34 +702,40 @@ def rel(path):
 def check_file(path, interps, args, tmp_root, venvs, pool):
     doc = parse(path)
     validate_fences(doc, check_syntax=args.lint_only)
-    stats = lint_doc(doc, args.fragment, Path(args.readme) if args.readme else path.parent / "README.md")
+    stats = lint_doc(doc, args.fragment, Path(args.readme)
+                     if args.readme else path.parent / "README.md")
     report = {"path": rel(path), "run": 0, "skipped": [], "failed": [], "stats": stats,
               "errors": sorted(doc.errors), "warnings": sorted(doc.warnings), "per": {}}
     if args.lint_only:
         return report
-    lo, hi = (int(x) for x in args.lines.split(":")) if args.lines else (0, 10 ** 9)
+    lo, hi = (int(x) for x in args.lines.split(
+        ":")) if args.lines else (0, 10 ** 9)
     seeds = seeds_by_scope(doc)
     futures, fills = [], {}
     file_tmp = tmp_root / re.sub(r"\W+", "_", rel(path))
     for f in doc.fences:
-        executable = (f.lang in ("python", "pycon") and not f.has("file")) or (f.lang == "output" and f.has("run"))
+        executable = (f.lang in ("python", "pycon") and not f.has(
+            "file")) or (f.lang == "output" and f.has("run"))
         if not executable or not (lo <= f.start <= hi):
             continue
         for interp, reason in plan_block(f, interps, args):
             if interp is None:
                 report["skipped"].append((f.start, reason))
             else:
-                futures.append(pool.submit(execute, doc, f, interp, args, seeds, file_tmp, venvs))
+                futures.append(pool.submit(execute, doc, f,
+                               interp, args, seeds, file_tmp, venvs))
     for fut in futures:
         r = fut.result()
         report["run"] += 1
         label = r["interp"].label
         report["per"][label] = report["per"].get(label, 0) + 1
         if args.show_output:
-            print(f"--- {report['path']}:{r['fence'].start} [{label}] {r['status']}")
+            print(
+                f"--- {report['path']}:{r['fence'].start} [{label}] {r['status']}")
             print("\n".join(r["out"]))
         if r["status"] == "fail":
-            report["failed"].append((r["fence"].start, label, r["fence"].heading, r["msg"]))
+            report["failed"].append(
+                (r["fence"].start, label, r["fence"].heading, r["msg"]))
         elif args.fill_outputs and r["fence"].lang == "python" and not r["fence"].outputs and r["out"]:
             fills.setdefault(r["fence"].start, (r["fence"], r["out"]))
     report["failed"].sort(key=lambda x: (x[0], x[1]))
@@ -695,15 +744,18 @@ def check_file(path, interps, args, tmp_root, venvs, pool):
         for start in sorted(fills, reverse=True):
             fence, out = fills[start]
             lines[fence.end:fence.end] = ["", "```output", *out, "```"]
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        path.write_text("\n".join(lines) + "\n",
+                        encoding="utf-8", newline="\n")
         print(f"     filled {len(fills)} output block(s) in {report['path']}")
     return report
 
 
 def print_report(r):
     ok = not r["failed"] and not r["errors"]
-    per = ", ".join(f"py {k}: {v}" for k, v in sorted(r["per"].items())) or "nothing executed"
-    print(f"{'PASS' if ok else 'FAIL'} {r['path']}  runs: {r['run']} ({per}); skipped: {len(r['skipped'])}")
+    per = ", ".join(f"py {k}: {v}" for k, v in sorted(
+        r["per"].items())) or "nothing executed"
+    print(
+        f"{'PASS' if ok else 'FAIL'} {r['path']}  runs: {r['run']} ({per}); skipped: {len(r['skipped'])}")
     for key, (found, total) in r["stats"].items():
         if total:
             print(f"     coverage {key}: {found}/{total}")
@@ -718,7 +770,8 @@ def print_report(r):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Run and lint tutorial code blocks.")
+    ap = argparse.ArgumentParser(
+        description="Run and lint tutorial code blocks.")
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--python", action="append", default=[])
     ap.add_argument("--ft-python")
@@ -743,7 +796,8 @@ def main(argv=None):
     for p in args.paths or [str(x) for x in sorted(PY_DIR.glob("*/tutorial.md"))]:
         pp = Path(p)
         paths.append(pp / "tutorial.md" if pp.is_dir() else pp)
-    interps = [] if args.lint_only else [probe(e) for e in (args.python or [sys.executable])]
+    interps = [] if args.lint_only else [
+        probe(e) for e in (args.python or [sys.executable])]
     if args.ft_python and not args.lint_only:
         interps.append(probe(args.ft_python))
     tmp_root = Path(tempfile.mkdtemp(prefix="check_tutorials_"))
@@ -770,7 +824,8 @@ def main(argv=None):
     if reasons:
         print("not executed in this run:")
         for why, where in sorted(reasons.items()):
-            print(f"  {why}: {len(where)} block(s), e.g. {', '.join(where[:3])}")
+            print(
+                f"  {why}: {len(where)} block(s), e.g. {', '.join(where[:3])}")
     print("RESULT:", "FAIL" if failed else "PASS")
     return 1 if failed else 0
 
