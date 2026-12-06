@@ -1,5 +1,7 @@
 # 14 - Advanced Query Patterns
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Classic interview patterns: top-N per group, gaps and islands, pivoting, deduplication, cohorts and percentiles. Programming questions use the [shared dataset](../00-setup-and-sample-database/README.md) unless an inline table is given.
 
 ## Conceptual and interview questions

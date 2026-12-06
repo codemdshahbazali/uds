@@ -1,5 +1,7 @@
 # 01 - SELECT Basics and NULL Handling
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Retrieving rows, aliases, `DISTINCT`, pagination and three-valued logic. Programming questions use the [shared dataset](../00-setup-and-sample-database/README.md).
 
 ## Conceptual and interview questions

@@ -1,5 +1,7 @@
 # 05 - Subqueries, CTEs and Set Operations
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Scalar and correlated subqueries, `WITH`, recursive CTEs and `UNION`/`INTERSECT`/`EXCEPT`. Programming questions use the [shared dataset](../00-setup-and-sample-database/README.md) unless an inline table is given.
 
 ## Conceptual and interview questions

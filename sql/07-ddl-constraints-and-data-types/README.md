@@ -1,5 +1,7 @@
 # 07 - DDL, Constraints and Data Types
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Creating and altering tables, constraints and PostgreSQL data types. Questions that change the schema should be run inside `BEGIN; ... ROLLBACK;` or on throwaway tables.
 
 ## Conceptual and interview questions

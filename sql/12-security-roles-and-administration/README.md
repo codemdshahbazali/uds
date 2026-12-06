@@ -1,5 +1,7 @@
 # 12 - Security, Roles and Administration
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Roles, privileges, row-level security, backups and operations. Run these as a superuser on a practice database.
 
 ## Conceptual and interview questions

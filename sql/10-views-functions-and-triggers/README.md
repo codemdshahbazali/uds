@@ -1,5 +1,7 @@
 # 10 - Views, Functions and Triggers
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Views, materialized views, SQL and PL/pgSQL functions, and triggers. Questions that create objects should be run inside `BEGIN; ... ROLLBACK;` or on a practice database.
 
 ## Conceptual and interview questions

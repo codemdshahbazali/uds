@@ -1,5 +1,7 @@
 # 00 - Setup and Sample Database
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Install PostgreSQL 16+ and load the shared dataset used by every other section.
 
 ## Setup with Docker

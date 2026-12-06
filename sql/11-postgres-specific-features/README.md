@@ -1,5 +1,7 @@
 # 11 - PostgreSQL-Specific Features
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 `JSONB`, arrays, enums, full-text search, `generate_series`, partitioning and extensions.
 
 ## Conceptual and interview questions

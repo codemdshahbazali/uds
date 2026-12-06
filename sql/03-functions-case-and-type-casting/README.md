@@ -1,5 +1,7 @@
 # 03 - Functions, CASE and Type Casting
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Conditional logic, `NULL` helpers, date functions and casting. Programming questions use the [shared dataset](../00-setup-and-sample-database/README.md) unless an inline table is given.
 
 ## Conceptual and interview questions

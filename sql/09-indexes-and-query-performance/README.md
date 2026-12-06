@@ -1,5 +1,7 @@
 # 09 - Indexes and Query Performance
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Index types, `EXPLAIN ANALYZE`, sargability and pagination. Questions that create indexes should be run on a practice database.
 
 ## Conceptual and interview questions

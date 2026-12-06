@@ -1,5 +1,7 @@
 # 02 - Filtering, Sorting and Aggregation
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 `WHERE`, pattern matching, `GROUP BY`, `HAVING` and aggregate functions. Programming questions use the [shared dataset](../00-setup-and-sample-database/README.md).
 
 ## Conceptual and interview questions

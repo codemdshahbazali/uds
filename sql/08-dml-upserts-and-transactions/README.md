@@ -1,5 +1,7 @@
 # 08 - DML, Upserts and Transactions
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `RETURNING`, ACID, MVCC and locking. Questions that change shared data should run inside `BEGIN; ... ROLLBACK;`.
 
 ## Conceptual and interview questions

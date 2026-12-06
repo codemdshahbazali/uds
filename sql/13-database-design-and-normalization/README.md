@@ -1,5 +1,7 @@
 # 13 - Database Design and Normalization
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Normal forms, keys, relationships and modelling trade-offs.
 
 ## Conceptual and interview questions

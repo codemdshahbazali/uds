@@ -1,5 +1,7 @@
 # 04 - Joins
 
+> New to this topic? Start with the step-by-step [tutorial](tutorial.md), then come back to practice here.
+
 Combining tables with inner, outer, cross and self joins. Programming questions use the [shared dataset](../00-setup-and-sample-database/README.md).
 
 ## Conceptual and interview questions
