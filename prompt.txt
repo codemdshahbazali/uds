@@ -1,0 +1,41 @@
+I have a folder of practice sections for <TECHNOLOGY> at <PATH>. Each section has a README with conceptual/interview questions and programming questions, but no teaching material. Add a sequential, beginner-friendly tutorial.md to every section that gradually takes a learner to interview-ready.
+
+Build a plan first and wait for my approval before writing anything.
+
+PLAN PHASE
+1. Explore the folder (use an Explore agent). Report:
+   - the list of sections and what each README contains (format of questions, difficulty levels, numbering, link conventions);
+   - any shared dataset, setup, or starter project that examples should build on;
+   - any existing tutorials, lint/check scripts or CI in the repo whose style or rules I must follow (check whether they would break on new files);
+   - which tools are available locally to verify examples (runtime, Docker, etc.).
+2. Research the topic: use official docs and well-regarded tutorials for accurate semantics, analogies, and "Further reading" links.
+3. Ask me (AskUserQuestion) only about real decisions: tutorial depth/length, whether to build a verification script, whether to include problem walkthroughs with hints and collapsed solutions.
+4. Write the plan to the plan file: context, tutorial template, per-section chapter outline (easy to hard), how examples will be verified, files to edit, and a verification section.
+
+TUTORIAL TEMPLATE (every section)
+- H1 "# NN - Title: Complete Tutorial" (exactly one H1) and a NOTE callout: audience, version of the technology, self-contained, link to the section README.
+- "How to use this tutorial", then a table of contents linking every H2.
+- "0. Setup": short; link to the setup section instead of repeating it, and say how to reset state.
+- Concept chapters ordered easy to hard, each tagged (Beginner|Intermediate|Advanced). Every concept has:
+  - a real-world analogy;
+  - a plain-English explanation;
+  - a runnable example built on the shared dataset/project, followed by its real output;
+  - a "Common mistake" note;
+  - a "Your turn" exercise with the answer inside <details>.
+- "Solving this section's programming problems": one H3 per README problem with Hints, Edge cases, and a collapsed reference solution plus output. Cover the README's practice tasks too.
+- "Interview Q&A": answer EVERY README conceptual question (question text verbatim in bold, grouped Easy/Medium/Hard as in the README), plus how interviewers probe it.
+- "Cheat sheet, common mistakes and further reading" with official docs links, then a "Next:" link to the following section.
+- Only NOTE/TIP/IMPORTANT/WARNING/CAUTION callouts, no emojis, relative links only. Target length: <N> lines.
+
+EXECUTION (after I approve)
+1. Start a throwaway verification environment (e.g. a Docker container). Write the first section yourself as the template, and verify it.
+2. Fan out the remaining sections to parallel background agents (about 3 sections each). Give each agent the template, the README rules, and its own isolated sandbox (separate database, directory or ports) so agents don't collide. Tell them to:
+   - run every code block and every README solution and paste the real output, including intentional errors;
+   - report README expected outputs that turn out to be wrong instead of editing the README;
+   - edit only their assigned tutorial files, clean up scratch files, and run no git commands.
+3. Cross-link: add a tutorial pointer under each section README's title, a Tutorial column in the index README, and update the root README.
+4. Final pass:
+   - exactly one H1 per file, all relative links and TOC anchors resolve, no stray non-ASCII, every README question and problem covered;
+   - existing repo checkers/linters still pass;
+   - scratch files and the verification environment removed.
+5. Summarise: line counts, README discrepancies found, and what was NOT verified (docs links, claims from memory, concurrency demos). Do not commit until I ask.

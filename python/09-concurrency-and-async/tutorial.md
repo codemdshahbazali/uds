@@ -1251,7 +1251,7 @@ print(sorted(pages))
 9. Swallowing `CancelledError`. Re-raise after cleanup.
 10. Unbounded queues and unlimited concurrency. Add limits and timeouts.
 11. Taking locks in inconsistent order.
-12. Using `asyncio.run` inside an already running loop (Jupyter). Use `await` there.
+12. Calling `asyncio.run` inside an already running loop. Inside a running loop, use `await` instead.
 13. Assuming thread-safety of arbitrary objects.
 14. Asserting on wall-clock timings in tests.
 

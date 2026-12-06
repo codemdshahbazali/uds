@@ -51,7 +51,7 @@ python --version
 ```
 
 > [!NOTE]
-> Use a real text editor (VS Code, PyCharm). Files created on Windows end lines with `\r\n`, on macOS and Linux with `\n`; Python's text mode hides the difference (see chapter 6).
+> Use a real text editor (VS Code). Files created on Windows end lines with `\r\n`, on macOS and Linux with `\n`; Python's text mode hides the difference (see chapter 6).
 
 ## 1. Errors and exceptions: the model (Beginner)
 

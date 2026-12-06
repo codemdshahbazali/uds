@@ -20,7 +20,7 @@ Python practice sections. Each folder has a README with interview questions and 
 
 ## Verifying the tutorials
 
-Every Python code block and its printed output in the tutorials is executed by a checker script (standard library only). Tutorials 01-04 are written in much greater depth than 05-13, which are compact guides.
+Every Python code block and its printed output in the tutorials is executed by a checker script (standard library only).
 
 ```bash
 python python/tools/check_tutorials.py python/05-oop/tutorial.md --python 3.12 --python 3.15

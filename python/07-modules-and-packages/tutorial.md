@@ -964,7 +964,7 @@ DeprecationWarning
 
 ### 17.1 Reproducible ML environments
 
-Pin exact versions of numeric and ML libraries and record the interpreter version. GPU builds of PyTorch come from a specific package index chosen by CUDA version, passed with `--index-url`; confirm the exact command on the project's install page. Keep one environment per project, and register it as a Jupyter kernel with `python -m ipykernel install --user --name myproj`.
+Pin exact versions of numeric and ML libraries and record the interpreter version. GPU builds of PyTorch come from a specific package index chosen by CUDA version, passed with `--index-url`; confirm the exact command on the project's install page. Keep one environment per project.
 
 ```bash
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
